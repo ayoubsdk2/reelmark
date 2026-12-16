@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  >
+  <meta name="theme-color" content="#F5F8EF">
+  <title>Reelmark — Captivate Crowds with Snackable Reels</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://d2ol7oe51mr4n9.cloudfront.net">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="preload"
+    as="image"
+    href="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/b7ebb74a-8c8a-4f7e-8f80-55e2d74ecd05.webp"
+  >
+
+  <style>
+    :root {
+      --u: min(calc(100vw / 1440), calc(100vh / 1080));
+      --paper: #F5F8EF;
+      --forest: #08482D;
+      --mint: #DAE7C7;
+      --ink: #101410;
+      --muted: #5E5E61;
+      --poster: url("https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/b7ebb74a-8c8a-4f7e-8f80-55e2d74ecd05.webp");
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      width: 100%;
+      min-height: 100%;
+      background: var(--paper);
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      font-family: "Inter", sans-serif;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      border: 0;
+      padding: 0;
+      font: inherit;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--forest);
+      outline-offset: 5px;
+    }
+
+    .frame {
+      position: relative;
+      isolation: isolate;
+      width: calc(1440 * var(--u));
+      height: calc(1080 * var(--u));
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    /* ---------------------------------------------------------
+       Navigation
+    --------------------------------------------------------- */
+
+    .topbar {
+      position: absolute;
+      inset: 0 0 auto;
+      height: calc(98 * var(--u));
+      z-index: 10;
+    }
+
+    .brand {
+      position: absolute;
+      left: calc(37 * var(--u));
+      top: calc(33 * var(--u));
+      display: inline-flex;
+      align-items: center;
+      gap: calc(7 * var(--u));
+      color: var(--forest);
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: calc(29 * var(--u));
+      height: calc(31 * var(--u));
+      flex: none;
+      display: block;
+    }
+
+    .brand-name {
+      font-family: "Inter Tight", sans-serif;
+      font-size: calc(27 * var(--u));
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: -0.045em;
+    }
+
+    .nav-links {
+      position: absolute;
+      left: calc(505 * var(--u));
+      top: calc(29 * var(--u));
+      height: calc(40 * var(--u));
+      display: flex;
+      align-items: center;
+      gap: calc(31 * var(--u));
+      white-space: nowrap;
+      font-size: calc(16.4 * var(--u));
+      font-weight: 400;
+    }
+
+    .nav-links a {
+      position: relative;
+      transition: color 180ms ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      height: max(1px, calc(1.4 * var(--u)));
+      bottom: calc(-5 * var(--u));
+      left: 0;
+      right: 0;
+      background: var(--forest);
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform 220ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--forest);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .account {
+      position: absolute;
+      left: calc(1211 * var(--u));
+      top: calc(29 * var(--u));
+      display: flex;
+      gap: calc(1 * var(--u));
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: calc(40 * var(--u));
+      border-radius: 999px;
+      font-size: calc(16 * var(--u));
+      font-weight: 500;
+      white-space: nowrap;
+      transition:
+        transform 220ms cubic-bezier(.2, .8, .2, 1),
+        background-color 180ms ease;
+    }
+
+    .pill:hover {
+      transform: translateY(calc(-2 * var(--u)));
+    }
+
+    .pill:active {
+      transform: scale(.96);
+    }
+
+    .login {
+      width: calc(92 * var(--u));
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .login:hover {
+      background: #E9EFDF;
+    }
+
+    .signup {
+      width: calc(97 * var(--u));
+      background: var(--forest);
+      color: #fff;
+    }
+
+    .signup:hover,
+    .cta:hover {
+      background: #10613E;
+    }
+
+    /* ---------------------------------------------------------
+       Hero copy
+    --------------------------------------------------------- */
+
+    .copy {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      text-align: center;
+    }
+
+    .badge {
+      position: absolute;
+      left: calc(575 * var(--u));
+      top: calc(115 * var(--u));
+      width: calc(292 * var(--u));
+      height: calc(37 * var(--u));
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--forest);
+      font-size: calc(16.6 * var(--u));
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+    }
+
+    h1 {
+      position: absolute;
+      top: calc(176 * var(--u));
+      left: 0;
+      width: 100%;
+      margin: 0;
+      color: var(--ink);
+      font-family: "Inter Tight", sans-serif;
+      font-size: calc(88 * var(--u));
+      line-height: calc(92 * var(--u));
+      font-weight: 700;
+      letter-spacing: -0.035em;
+    }
+
+    .headline-line {
+      display: block;
+      white-space: nowrap;
+      transform-origin: center bottom;
+    }
+
+    .headline-line:last-child {
+      letter-spacing: -0.022em;
+    }
+
+    .subline {
+      position: absolute;
+      top: calc(394 * var(--u));
+      left: 0;
+      width: 100%;
+      margin: 0;
+      color: var(--muted);
+      font-size: calc(20.8 * var(--u));
+      line-height: calc(32 * var(--u));
+      letter-spacing: -0.018em;
+      font-weight: 400;
+    }
+
+    .subline span {
+      display: block;
+    }
+
+    /* ---------------------------------------------------------
+       Hand-drawn details
+    --------------------------------------------------------- */
+
+    .decorations {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      color: var(--forest);
+    }
+
+    .doodle {
+      position: absolute;
+      display: block;
+      overflow: visible;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .slash {
+      left: calc(263 * var(--u));
+      top: calc(377 * var(--u));
+      width: calc(51 * var(--u));
+      height: calc(49 * var(--u));
+    }
+
+    .note {
+      position: absolute;
+      margin: 0;
+      font-family: "Caveat", cursive;
+      font-weight: 600;
+      font-size: calc(33 * var(--u));
+      line-height: .93;
+      letter-spacing: -0.025em;
+      color: var(--forest);
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .note-seen {
+      left: calc(1212 * var(--u));
+      top: calc(310 * var(--u));
+      width: calc(126 * var(--u));
+      transform: rotate(16deg);
+    }
+
+    .arrow-seen {
+      left: calc(1190 * var(--u));
+      top: calc(396 * var(--u));
+      width: calc(141 * var(--u));
+      height: calc(104 * var(--u));
+    }
+
+    /* ---------------------------------------------------------
+       Curved carousel
+    --------------------------------------------------------- */
+
+    .carousel {
+      position: absolute;
+      left: 0;
+      top: calc(454 * var(--u));
+      width: 100%;
+      height: calc(430 * var(--u));
+      overflow: hidden;
+      z-index: 2;
+      cursor: grab;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .carousel.dragging {
+      cursor: grabbing;
+    }
+
+    .carousel:focus-visible {
+      outline-offset: -4px;
+    }
+
+    .track {
+      position: absolute;
+      inset: 0;
+    }
+
+    .card {
+      position: absolute;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+      background: #B8D7A7;
+      contain: layout paint;
+      will-change: transform, clip-path;
+      transform-origin: 0 0;
+      backface-visibility: hidden;
+      pointer-events: none;
+    }
+
+    .card-media {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .tile-poster,
+    .tile-video {
+      position: absolute;
+      display: block;
+      max-width: none;
+      max-height: none;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .tile-poster {
+      background-image: var(--poster);
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 100% 100%;
+    }
+
+    .tile-video {
+      object-fit: fill;
+      opacity: 0;
+      transition: opacity 350ms ease;
+    }
+
+    .tile-video.ready {
+      opacity: 1;
+    }
+
+    .play-icon {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: calc(34 * var(--u));
+      height: calc(34 * var(--u));
+      border-radius: 50%;
+      color: #fff;
+      background: rgba(255,255,255,.27);
+      border: 1px solid rgba(255,255,255,.45);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+    }
+
+    .play-icon svg {
+      width: 43%;
+      height: 43%;
+      display: block;
+      margin-left: 7%;
+      fill: currentColor;
+    }
+
+    /* ---------------------------------------------------------
+       Call to action
+    --------------------------------------------------------- */
+
+    .bottom {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .cta-ring {
+      position: absolute;
+      top: calc(901 * var(--u));
+      left: calc(626 * var(--u));
+      width: calc(190 * var(--u));
+      height: calc(74 * var(--u));
+      display: grid;
+      place-items: center;
+      pointer-events: auto;
+    }
+
+    .ring-outline {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      fill: none;
+      stroke: var(--forest);
+      stroke-width: 1.5;
+      stroke-dasharray: 5.5 5.5;
+      stroke-linecap: round;
+      pointer-events: none;
+      transition: transform 250ms ease;
+    }
+
+    .cta-ring:hover .ring-outline {
+      transform: scale(1.045);
+    }
+
+    .cta {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: calc(172 * var(--u));
+      height: calc(58 * var(--u));
+      border-radius: 999px;
+      background: var(--forest);
+      color: #fff;
+      font-size: calc(18 * var(--u));
+      letter-spacing: -0.025em;
+      font-weight: 500;
+      pointer-events: auto;
+      transition:
+        transform 220ms cubic-bezier(.2,.8,.2,1),
+        background-color 200ms ease;
+    }
+
+    .cta:hover {
+      transform: scale(1.025);
+    }
+
+    .cta:active {
+      transform: scale(.96);
+    }
+
+    .zero-cluster {
+      position: absolute;
+      inset: 0;
+      color: var(--forest);
+      pointer-events: none;
+    }
+
+    .note-zero {
+      top: calc(937 * var(--u));
+      left: calc(521 * var(--u));
+      transform: rotate(24deg);
+      font-size: calc(30 * var(--u));
+    }
+
+    .arrow-zero {
+      top: calc(895 * var(--u));
+      left: calc(552 * var(--u));
+      width: calc(67 * var(--u));
+      height: calc(44 * var(--u));
+      stroke-width: 2.4;
+    }
+
+    /* ---------------------------------------------------------
+       Phone layout
+    --------------------------------------------------------- */
+
+    @media (max-width: 820px) {
+      body {
+        display: block;
+        height: auto;
+        min-height: 100svh;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+
+      .frame {
+        width: 100%;
+        height: auto;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding-bottom: 25px;
+      }
+
+      .topbar {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: 80px;
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 clamp(20px, 5vw, 38px);
+      }
+
+      .brand {
+        position: static;
+        gap: 6px;
+      }
+
+      .brand-mark {
+        width: 25px;
+        height: 28px;
+      }
+
+      .brand-name {
+        font-size: 24px;
+      }
+
+      .account {
+        position: static;
+      }
+
+      .signup {
+        width: 88px;
+        height: 39px;
+        font-size: 15px;
+      }
+
+      .nav-links,
+      .login,
+      .decorations {
+        display: none;
+      }
+
+      .copy {
+        position: relative;
+        inset: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        padding: 0 14px;
+        margin-top: clamp(13px, 3.5svh, 42px);
+      }
+
+      .badge {
+        position: static;
+        width: auto;
+        height: 33px;
+        padding: 0 17px;
+        font-size: 14px;
+      }
+
+      h1 {
+        position: static;
+        width: 100%;
+        margin-top: 20px;
+        font-size: clamp(38px, 8.2vw, 56px);
+        line-height: 1.045;
+        letter-spacing: -.035em;
+      }
+
+      .headline-line {
+        white-space: normal;
+        text-wrap: balance;
+      }
+
+      .headline-line:last-child {
+        letter-spacing: -.03em;
+      }
+
+      .subline {
+        position: static;
+        width: min(100%, 470px);
+        margin-top: 22px;
+        padding: 0 6px;
+        font-size: clamp(15px, 3.8vw, 18px);
+        line-height: 1.55;
+        text-wrap: balance;
+      }
+
+      .subline span {
+        display: inline;
+      }
+
+      .carousel {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: 250px;
+        flex: none;
+        margin-top: 16px;
+      }
+
+      .play-icon {
+        width: clamp(23px, 5vw, 32px);
+        height: clamp(23px, 5vw, 32px);
+      }
+
+      .bottom {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: 108px;
+        flex: none;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        margin-top: 5px;
+      }
+
+      .cta-ring {
+        position: relative;
+        inset: auto;
+        width: 180px;
+        height: 70px;
+      }
+
+      .cta {
+        width: 163px;
+        height: 55px;
+        font-size: 17px;
+      }
+
+      .zero-cluster {
+        position: absolute;
+        inset: auto;
+        top: 0;
+        left: calc(50% - 173px);
+        width: 80px;
+        height: 95px;
+      }
+
+      .note-zero {
+        left: 5px;
+        top: 54px;
+        font-size: 24px;
+        transform: rotate(19deg);
+      }
+
+      .arrow-zero {
+        left: 24px;
+        top: 18px;
+        width: 50px;
+        height: 33px;
+      }
+    }
+
+    @media (max-width: 370px) {
+      .topbar {
+        height: 68px;
+      }
+
+      .copy {
+        margin-top: 12px;
+      }
+
+      .zero-cluster {
+        left: calc(50% - 151px);
+      }
+
+      .note-zero {
+        font-size: 21px;
+        top: 65px;
+      }
+
+      .arrow-zero {
+        left: 14px;
+        top: 32px;
+        width: 43px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="frame" id="frame">
+
+    <!-- Navigation -->
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Reelmark home">
+        <svg
+          class="brand-mark"
+          viewBox="0 0 32 34"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M15.1 30C5.3 30 1.3 24.2 1.5 14.3c7.7-.7 14.8 3.6 15.9 12.1L15.1 30Z"
+            fill="#08482D"
+          />
+          <path
+            d="M14.3 25.6C10.8 13.1 17.5 3.1 30.4 1.7c1.3 13.2-3 22.2-14.4 25.9l-1.7-2Z"
+            fill="#08482D"
+          />
+          <path
+            d="M11.8 32.1c1.5-8.2 5.9-15.7 12.5-22.1"
+            stroke="#F5F8EF"
+            stroke-width="1.65"
+            stroke-linecap="round"
+          />
+        </svg>
+
+        <span class="brand-name">Reelmark</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/brands">Brands</a>
+        <a href="/creators">Creators</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/use-cases">Use Cases</a>
+        <a href="/contact">Contact</a>
+      </nav>
+
+      <div class="account">
+        <a class="pill login" href="/login">Log in</a>
+        <a class="pill signup" href="/signup">Sign up</a>
+      </div>
+    </header>
+
+    <!-- Hero copy -->
+    <section class="copy" aria-labelledby="headline">
+      <div class="badge">
+        Trusted by 120,000+ indie makers
+      </div>
+
+      <h1 id="headline">
+        <span class="headline-line">Captivate Crowds</span>
+        <span class="headline-line">with Snackable Reels</span>
+      </h1>
+
+      <p class="subline">
+        <span>Grow your brand with short, snappy product clips by</span>
+        <span>our handpicked video makers. Our crew is ready to</span>
+        <span>lift your next launch higher.</span>
+      </p>
+    </section>
+
+    <!-- Hand-drawn annotations -->
+    <div class="decorations" aria-hidden="true">
+      <svg class="doodle slash" viewBox="0 0 51 49">
+        <path
+          class="draw"
+          d="M5 37.5C11.4 27.3 18 16.1 27.5 5"
+        />
+        <path
+          class="draw"
+          d="M20.5 43.5C27.1 32.3 35.2 19.2 45.5 9.5"
+        />
+      </svg>
+
+      <p class="note note-seen">
+        Be seen<br>
+        with clips
+      </p>
+
+      <!-- Starts beneath the note, never through the lettering. -->
+      <svg class="doodle arrow-seen" viewBox="0 0 141 104">
+        <path
+          class="draw"
+          d="M87 4
+             C119 13 133 32 122 52
+             C111 73 78 76 65 62
+             C52 47 66 33 79 40
+             C96 50 78 76 14 94"
+        />
+        <path
+          class="draw"
+          d="M32 76
+             C25 84 18 89 10 95
+             C19 95 29 97 40 99"
+        />
+      </svg>
+    </div>
+
+    <!-- Generated video cards -->
+    <section
+      class="carousel"
+      id="carousel"
+      aria-label="Product reel examples. Drag to explore or use the arrow keys."
+      aria-roledescription="carousel"
+      tabindex="0"
+    >
+      <div class="track" id="track"></div>
+    </section>
+
+    <!-- Call to action -->
+    <div class="bottom">
+      <div class="cta-ring">
+        <svg
+          class="ring-outline"
+          viewBox="0 0 190 74"
+          aria-hidden="true"
+        >
+          <rect
+            x="1"
+            y="1"
+            width="188"
+            height="72"
+            rx="36"
+          />
+        </svg>
+
+        <a class="cta" href="/signup">Make a Reel</a>
+      </div>
+
+      <div class="zero-cluster" aria-hidden="true">
+        <p class="note note-zero">Zero cost</p>
+
+        <svg class="doodle arrow-zero" viewBox="0 0 67 44">
+          <path
+            class="draw"
+            d="M5 40
+               C6 20 23 8 43 10
+               C50 11 56 14 62 18"
+          />
+          <path
+            class="draw"
+            d="M50 4
+               C55 10 59 14 63 19
+               C56 19 50 20 44 23"
+          />
+        </svg>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* --------------------------------------------------------
+         Configuration
+      -------------------------------------------------------- */
+
+      const VIDEO_URL =
+        "https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/04fd3d5f-99d7-476e-98a4-46c08518ffb3.mp4";
+
+      const TILE_LABELS = [
+        "Sneaker product reel",
+        "Skincare splash reel",
+        "Latte pour reel",
+        "Headphones product reel",
+        "Plant shop reel",
+        "Florist bouquet reel",
+        "Pottery wheel reel",
+        "Serum splash reel",
+        "Top-down latte reel",
+        "Headphones on a stand reel"
+      ];
+
+      const COUNT = TILE_LABELS.length;
+      const PITCH = 196;
+      const PERIOD = COUNT * PITCH;
+      const SPEED = 50;
+      const TILE_RATIO = 384 / 540;
+
+      // exp(-3t) retains approximately 5% velocity after one second.
+      const FRICTION = -Math.log(0.05);
+
+      const frame = document.getElementById("frame");
+      const carousel = document.getElementById("carousel");
+      const track = document.getElementById("track");
+
+      const phoneQuery = matchMedia("(max-width: 820px)");
+      const motionQuery = matchMedia("(prefers-reduced-motion: reduce)");
+
+      let reducedMotion = motionQuery.matches;
+      let mobile = phoneQuery.matches;
+      let cards = [];
+
+      let frameWidth = 1440;
+      let scaleX = 1;
+      let scaleY = 1;
+      let centerX = 720;
+      let centerY = 233;
+      let curveRadius = 706;
+
+      let phase = 0;
+      let momentum = 0;
+      let dragging = false;
+      let activePointer = null;
+      let lastTime = null;
+      let raf = 0;
+
+      let dragStartX = 0;
+      let dragStartPhase = 0;
+      let dragAnchor = 0;
+      let previousPhase = 0;
+      let previousSampleTime = 0;
+
+      let lastSync = 0;
+
+      const clamp = (x, min, max) => Math.max(min, Math.min(max, x));
+      const mod = (x, extent) => ((x % extent) + extent) % extent;
+      const px = value => `${value.toFixed(3)}px`;
+
+      /* --------------------------------------------------------
+         Long-running Web Animations clock
+      -------------------------------------------------------- */
+
+      const clock = document.documentElement.animate(
+        [{}, {}],
+        {
+          duration: 1e9,
+          iterations: Infinity,
+          easing: "linear"
+        }
+      );
+
+      function now() {
+        return clock.currentTime ?? performance.now();
+      }
+
+      /* --------------------------------------------------------
+         Create ten cards using one source sheet
+      -------------------------------------------------------- */
+
+      function createCard(index) {
+        const element = document.createElement("article");
+
+        element.className = "card";
+        element.setAttribute("aria-label", TILE_LABELS[index]);
+        element.setAttribute("aria-roledescription", "reel");
+
+        const media = document.createElement("div");
+        media.className = "card-media";
+
+        const poster = document.createElement("div");
+        poster.className = "tile-poster";
+        poster.setAttribute("aria-hidden", "true");
+
+        const video = document.createElement("video");
+
+        video.className = "tile-video";
+        video.muted = true;
+        video.defaultMuted = true;
+        video.playsInline = true;
+        video.loop = true;
+        video.autoplay = true;
+        video.preload = "auto";
+        video.disablePictureInPicture = true;
+        video.tabIndex = -1;
+
+        video.setAttribute("muted", "");
+        video.setAttribute("playsinline", "");
+        video.setAttribute("aria-hidden", "true");
+
+        const icon = document.createElement("div");
+        icon.className = "play-icon";
+        icon.setAttribute("aria-hidden", "true");
+
+        icon.innerHTML = `
+          <svg viewBox="0 0 16 16">
+            <path d="
+              M4.3 2.8
+              C4.3 1.9 5.2 1.5 6 2
+              L13 6.9
+              C13.8 7.4 13.8 8.6 13 9.1
+              L6 14
+              C5.2 14.5 4.3 14.1 4.3 13.2
+              Z
+            "/>
+          </svg>
+        `;
+
+        media.append(poster, video);
+        element.append(media, icon);
+        track.append(element);
+
+        const card = {
+          index,
+          element,
+          media,
+          poster,
+          video,
+          icon,
+          column: index % 5,
+          row: Math.floor(index / 5),
+          visible: false
+        };
+
+        // Fade from the still sheet to the decoded video frame.
+        video.addEventListener("playing", () => {
+          if (reducedMotion) return;
+
+          const reveal = () => {
+            if (!reducedMotion) {
+              video.classList.add("ready");
+            }
+          };
+
+          if ("requestVideoFrameCallback" in video) {
+            video.requestVideoFrameCallback(reveal);
+          } else {
+            requestAnimationFrame(reveal);
+          }
+        });
+
+        video.addEventListener("error", () => {
+          video.classList.remove("ready");
+        });
+
+        return card;
+      }
+
+      cards = Array.from(
+        { length: COUNT },
+        (_, index) => createCard(index)
+      );
+
+      /* --------------------------------------------------------
+         Video playback and synchronization
+      -------------------------------------------------------- */
+
+      function startVideos() {
+        if (reducedMotion || document.hidden) return;
+
+        for (const card of cards) {
+          const video = card.video;
+
+          if (!video.hasAttribute("src")) {
+            video.src = VIDEO_URL;
+          }
+
+          if (video.paused) {
+            video.play().catch(() => {
+              // Posters remain visible if autoplay is unavailable.
+            });
+          }
+        }
+      }
+
+      function pauseVideos(removeSource = false) {
+        for (const { video } of cards) {
+          video.pause();
+
+          if (removeSource) {
+            video.classList.remove("ready");
+            video.removeAttribute("src");
+            video.load();
+          }
+        }
+      }
+
+      function syncVideos(time) {
+        if (reducedMotion || time - lastSync < 350) return;
+
+        lastSync = time;
+
+        const leader = cards.find(({ video }) =>
+          video.readyState >= 2 &&
+          !video.paused &&
+          !video.seeking
+        );
+
+        if (!leader) return;
+
+        const reference = leader.video;
+        const duration = reference.duration;
+
+        if (!Number.isFinite(duration) || duration <= 0) return;
+
+        const target = reference.currentTime;
+
+        for (const { video } of cards) {
+          if (
+            video === reference ||
+            video.readyState < 2 ||
+            video.seeking ||
+            video.paused
+          ) {
+            continue;
+          }
+
+          // Find the shortest difference across the loop boundary.
+          const difference =
+            mod(video.currentTime - target + duration / 2, duration) -
+            duration / 2;
+
+          if (Math.abs(difference) > 0.12) {
+            try {
+              video.currentTime = target;
+              video.playbackRate = 1;
+            } catch {
+              // Metadata may still be arriving.
+            }
+          } else if (Math.abs(difference) > 0.025) {
+            video.playbackRate = clamp(
+              1 - difference * 0.5,
+              0.96,
+              1.04
+            );
+          } else {
+            video.playbackRate = 1;
+          }
+        }
+      }
+
+      /* --------------------------------------------------------
+         Geometry
+      -------------------------------------------------------- */
+
+      function measure() {
+        mobile = phoneQuery.matches;
+
+        const bounds = carousel.getBoundingClientRect();
+
+        frameWidth = bounds.width;
+
+        if (mobile) {
+          // A 640-unit horizontal canvas inside a 250px band.
+          scaleX = frameWidth / 640;
+          scaleY = Math.min(scaleX, 0.69);
+          centerX = 320;
+          centerY = bounds.height / (2 * scaleY);
+          curveRadius = 360;
+        } else {
+          scaleX = frame.getBoundingClientRect().width / 1440;
+          scaleY = scaleX;
+          centerX = 720;
+
+          // Carousel starts at y=454; its visual centre is y=687.
+          centerY = 687 - 454;
+          curveRadius = 706;
+        }
+
+        drawCards();
+      }
+
+      // Push card centres outward as they approach the edges.
+      function project(t) {
+        const n = t / curveRadius;
+        return t * (1 + 0.083 * n * n);
+      }
+
+      // Invert the projection so the grabbed position follows the
+      // pointer precisely, including at the curved outer edges.
+      function unproject(x) {
+        let t = x;
+
+        for (let i = 0; i < 5; i++) {
+          const normalized = t / curveRadius;
+          const derivative = 1 + 0.249 * normalized * normalized;
+          t -= (project(t) - x) / derivative;
+        }
+
+        return t;
+      }
+
+      function edgeHeight(x) {
+        const q = Math.abs(x - centerX) / curveRadius;
+        return 280 + 92 * Math.pow(q, 2.6);
+      }
+
+      /*
+        Construct a genuinely rounded quadrilateral.
+
+        Each corner is trimmed along its two incident edges, then
+        joined using a quadratic Bézier through the original vertex.
+      */
+      function roundedQuad(points, radius) {
+        const corners = points.map((point, index) => {
+          const previous = points[(index + 3) % 4];
+          const next = points[(index + 1) % 4];
+
+          const ax = previous[0] - point[0];
+          const ay = previous[1] - point[1];
+          const bx = next[0] - point[0];
+          const by = next[1] - point[1];
+
+          const lenA = Math.hypot(ax, ay);
+          const lenB = Math.hypot(bx, by);
+
+          const r = Math.min(radius, lenA / 2, lenB / 2);
+
+          return {
+            point,
+            incoming: [
+              point[0] + ax / lenA * r,
+              point[1] + ay / lenA * r
+            ],
+            outgoing: [
+              point[0] + bx / lenB * r,
+              point[1] + by / lenB * r
+            ]
+          };
+        });
+
+        const coords = p =>
+          `${p[0].toFixed(2)} ${p[1].toFixed(2)}`;
+
+        let path = `M ${coords(corners[0].incoming)}`;
+
+        for (const corner of corners) {
+          path += ` L ${coords(corner.incoming)}`;
+          path += ` Q ${coords(corner.point)} ${coords(corner.outgoing)}`;
+        }
+
+        return path + " Z";
+      }
+
+      function setMediaGeometry(card, width, height) {
+        /*
+          The original sheet contains a 5×2 grid.
+
+          Compute the size of one cover-fitted tile, then scale the
+          entire sheet and offset it to reveal the requested tile.
+        */
+
+        const tileHeight = Math.max(
+          height + 1,
+          (width + 1) / TILE_RATIO
+        );
+
+        const tileWidth = tileHeight * TILE_RATIO;
+
+        const sheetWidth = tileWidth * 5;
+        const sheetHeight = tileHeight * 2;
+
+        const offsetX =
+          -card.column * tileWidth + (width - tileWidth) / 2;
+
+        const offsetY =
+          -card.row * tileHeight + (height - tileHeight) / 2;
+
+        for (const layer of [card.poster, card.video]) {
+          layer.style.width = px(sheetWidth);
+          layer.style.height = px(sheetHeight);
+          layer.style.left = px(offsetX);
+          layer.style.top = px(offsetY);
+        }
+      }
+
+      function drawCards() {
+        for (const card of cards) {
+          /*
+            Start with tile 3 at centre. Seven cards are visible
+            across a 1440-unit frame, with three waiting offscreen.
+          */
+
+          const rawOffset = (card.index - 3) * PITCH + phase;
+
+          const t =
+            mod(rawOffset + PERIOD / 2, PERIOD) - PERIOD / 2;
+
+          const x = centerX + project(t);
+
+          const d = Math.abs(x - centerX) / curveRadius;
+          const width = 170 + 48 * d * d;
+
+          const left = x - width / 2;
+          const right = x + width / 2;
+
+          const leftPx = left * scaleX;
+          const widthPx = width * scaleX;
+
+          // Hide only cards fully outside the clipping frame.
+          if (
+            leftPx > frameWidth + 3 ||
+            leftPx + widthPx < -3
+          ) {
+            if (card.visible) {
+              card.element.style.visibility = "hidden";
+              card.visible = false;
+            } else {
+              card.element.style.visibility = "hidden";
+            }
+
+            continue;
+          }
+
+          if (!card.visible) {
+            card.element.style.visibility = "visible";
+            card.visible = true;
+          }
+
+          const middleY = centerY - 12 * d * d;
+
+          // Each vertical edge is independently evaluated.
+          const leftHeight = edgeHeight(left);
+          const rightHeight = edgeHeight(right);
+
+          const maxHeight = Math.max(leftHeight, rightHeight);
+          const heightPx = maxHeight * scaleY;
+
+          const topPx = (middleY - maxHeight / 2) * scaleY;
+
+          const leftTop =
+            (maxHeight - leftHeight) / 2 * scaleY;
+
+          const rightTop =
+            (maxHeight - rightHeight) / 2 * scaleY;
+
+          const leftBottom = heightPx - leftTop;
+          const rightBottom = heightPx - rightTop;
+
+          const corners = [
+            [0, leftTop],
+            [widthPx, rightTop],
+            [widthPx, rightBottom],
+            [0, leftBottom]
+          ];
+
+          const radius = 15 * Math.min(scaleX, scaleY);
+          const path = roundedQuad(corners, radius);
+
+          const element = card.element;
+
+          element.style.width = px(widthPx);
+          element.style.height = px(heightPx);
+
+          element.style.transform =
+            `translate3d(${px(leftPx)}, ${px(topPx)}, 0)`;
+
+          element.style.clipPath = `path("${path}")`;
+
+          setMediaGeometry(card, widthPx, heightPx);
+
+          // Seat the play symbol against the sloping lower edge.
+          const inset = mobile
+            ? clamp(13 * scaleX, 8, 15)
+            : 13 * scaleX;
+
+          const iconDiameter = mobile
+            ? clamp(window.innerWidth * 0.05, 23, 32)
+            : 34 * scaleX;
+
+          const iconCenter = inset + iconDiameter / 2;
+
+          const bottomAtIcon =
+            leftBottom +
+            (rightBottom - leftBottom) *
+            (iconCenter / widthPx);
+
+          card.icon.style.left = px(inset);
+          card.icon.style.bottom =
+            px(heightPx - bottomAtIcon + inset);
+        }
+      }
+
+      /* --------------------------------------------------------
+         Continuous, time-based movement
+      -------------------------------------------------------- */
+
+      function tick() {
+        raf = 0;
+
+        if (document.hidden) return;
+
+        const time = now();
+
+        if (lastTime === null) {
+          lastTime = time;
+        }
+
+        const dt = Math.max(0, (time - lastTime) / 1000);
+
+        lastTime = time;
+
+        if (!dragging) {
+          if (!reducedMotion) {
+            // Exact integral of exponentially decaying velocity.
+            const decay = Math.exp(-FRICTION * dt);
+
+            const travel =
+              momentum * (1 - decay) / FRICTION;
+
+            phase += travel - SPEED * dt;
+            momentum *= decay;
+
+            if (Math.abs(momentum) < 0.1) {
+              momentum = 0;
+            }
+          }
+
+          phase = mod(phase + PERIOD / 2, PERIOD) - PERIOD / 2;
+        }
+
+        drawCards();
+        syncVideos(time);
+
+        if (!reducedMotion || dragging) {
+          raf = requestAnimationFrame(tick);
+        }
+      }
+
+      function startClockLoop() {
+        if (!raf && !document.hidden) {
+          lastTime = now();
+          raf = requestAnimationFrame(tick);
+        }
+      }
+
+      /* --------------------------------------------------------
+         Pointer and touch dragging
+      -------------------------------------------------------- */
+
+      function pointerDown(event) {
+        if (
+          activePointer !== null ||
+          event.isPrimary === false ||
+          (event.pointerType === "mouse" && event.button !== 0)
+        ) {
+          return;
+        }
+
+        activePointer = event.pointerId;
+        dragging = true;
+        momentum = 0;
+
+        carousel.classList.add("dragging");
+        carousel.setPointerCapture(event.pointerId);
+
+        const bounds = carousel.getBoundingClientRect();
+
+        dragStartX = event.clientX;
+        dragStartPhase = phase;
+
+        const localX =
+          (event.clientX - bounds.left) / scaleX;
+
+        dragAnchor = unproject(localX - centerX);
+
+        previousPhase = phase;
+        previousSampleTime = performance.now();
+
+        startClockLoop();
+      }
+
+      function pointerMove(event) {
+        if (
+          !dragging ||
+          event.pointerId !== activePointer
+        ) {
+          return;
+        }
+
+        const movement = (event.clientX - dragStartX) / scaleX;
+
+        const projectedAnchor = project(dragAnchor);
+
+        const newAnchor =
+          unproject(projectedAnchor + movement);
+
+        phase = dragStartPhase + newAnchor - dragAnchor;
+
+        const sampleTime = performance.now();
+        const elapsed = (sampleTime - previousSampleTime) / 1000;
+
+        if (elapsed > 0.004) {
+          const instantaneousVelocity =
+            (phase - previousPhase) / elapsed;
+
+          const weight = 1 - Math.exp(-elapsed * 30);
+
+          momentum +=
+            (instantaneousVelocity - momentum) * weight;
+
+          momentum = clamp(momentum, -2600, 2600);
+
+          previousPhase = phase;
+          previousSampleTime = sampleTime;
+        }
+
+        drawCards();
+      }
+
+      function pointerUp(event) {
+        if (event.pointerId !== activePointer) return;
+
+        const pausedFor = performance.now() - previousSampleTime;
+
+        if (
+          reducedMotion ||
+          pausedFor > 100 ||
+          event.type === "pointercancel"
+        ) {
+          momentum = 0;
+        } else {
+          momentum *= Math.exp(-pausedFor / 110);
+        }
+
+        dragging = false;
+        activePointer = null;
+
+        carousel.classList.remove("dragging");
+
+        if (carousel.hasPointerCapture(event.pointerId)) {
+          carousel.releasePointerCapture(event.pointerId);
+        }
+
+        lastTime = now();
+
+        if (reducedMotion) {
+          drawCards();
+        } else {
+          startClockLoop();
+        }
+      }
+
+      carousel.addEventListener("pointerdown", pointerDown);
+      carousel.addEventListener("pointermove", pointerMove);
+      carousel.addEventListener("pointerup", pointerUp);
+      carousel.addEventListener("pointercancel", pointerUp);
+      carousel.addEventListener("lostpointercapture", pointerUp);
+
+      carousel.addEventListener("dragstart", event => {
+        event.preventDefault();
+      });
+
+      carousel.addEventListener("keydown", event => {
+        if (
+          event.key !== "ArrowLeft" &&
+          event.key !== "ArrowRight"
+        ) {
+          return;
+        }
+
+        event.preventDefault();
+
+        const direction = event.key === "ArrowLeft" ? 1 : -1;
+
+        if (reducedMotion) {
+          phase += direction * PITCH;
+          drawCards();
+        } else {
+          momentum += direction * PITCH * FRICTION;
+          startClockLoop();
+        }
+      });
+
+      /* --------------------------------------------------------
+         One-time entrance choreography
+      -------------------------------------------------------- */
+
+      function entrance() {
+        if (reducedMotion) return;
+
+        const ease = "cubic-bezier(.18,.78,.22,1)";
+        const spring = "cubic-bezier(.2,1.35,.35,1)";
+
+        const animate = (
+          target,
+          frames,
+          duration,
+          delay,
+          easing = ease
+        ) => {
+          if (!target) return;
+
+          return target.animate(frames, {
+            duration,
+            delay,
+            easing,
+            fill: "backwards"
+          });
+        };
+
+        animate(
+          document.querySelector(".topbar"),
+          [
+            { opacity: 0, transform: "translateY(-20px)" },
+            { opacity: 1, transform: "translateY(0)" }
+          ],
+          650,
+          40
+        );
+
+        animate(
+          document.querySelector(".badge"),
+          [
+            {
+              opacity: 0,
+              transform: "translateY(9px) scale(.83)"
+            },
+            {
+              opacity: 1,
+              transform: "translateY(0) scale(1)"
+            }
+          ],
+          540,
+          150,
+          spring
+        );
+
+        document.querySelectorAll(".headline-line")
+          .forEach((line, index) => {
+            animate(
+              line,
+              [
+                {
+                  opacity: 0,
+                  transform: "translateY(32px)",
+                  filter: "blur(13px)"
+                },
+                {
+                  opacity: 1,
+                  transform: "translateY(0)",
+                  filter: "blur(0)"
+                }
+              ],
+              850,
+              260 + index * 110
+            );
+          });
+
+        animate(
+          document.querySelector(".subline"),
+          [
+            {
+              opacity: 0,
+              transform: "translateY(17px)",
+              filter: "blur(5px)"
+            },
+            {
+              opacity: 1,
+              transform: "translateY(0)",
+              filter: "blur(0)"
+            }
+          ],
+          720,
+          510
+        );
+
+        animate(
+          track,
+          [
+            {
+              opacity: 0,
+              transform: "translateY(65px)"
+            },
+            {
+              opacity: 1,
+              transform: "translateY(0)"
+            }
+          ],
+          1030,
+          620
+        );
+
+        animate(
+          document.querySelector(".cta-ring"),
+          [
+            {
+              opacity: 0,
+              transform: "translateY(15px) scale(.78)"
+            },
+            {
+              opacity: 1,
+              transform: "translateY(0) scale(1)"
+            }
+          ],
+          640,
+          910,
+          spring
+        );
+
+        document.querySelectorAll(".note")
+          .forEach((note, index) => {
+            animate(
+              note,
+              [
+                { opacity: 0 },
+                { opacity: 1 }
+              ],
+              480,
+              1050 + index * 200
+            );
+          });
+
+        const strokeGroups = [
+          [".slash", 820],
+          [".arrow-seen", 1210],
+          [".arrow-zero", 1390]
+        ];
+
+        for (const [selector, delay] of strokeGroups) {
+          const group = document.querySelector(selector);
+
+          if (!group) continue;
+
+          const paths = group.querySelectorAll(".draw");
+
+          let strokeDelay = delay;
+
+          paths.forEach(path => {
+            const length = path.getTotalLength();
+
+            const duration = clamp(length * 3.1, 210, 750);
+
+            path.style.strokeDasharray = `${length}`;
+
+            animate(
+              path,
+              [
+                {
+                  strokeDashoffset: `${length}`,
+                  opacity: 0
+                },
+                {
+                  strokeDashoffset: `${length * 0.93}`,
+                  opacity: 1,
+                  offset: 0.08
+                },
+                {
+                  strokeDashoffset: "0",
+                  opacity: 1
+                }
+              ],
+              duration,
+              strokeDelay,
+              "cubic-bezier(.35,.05,.3,1)"
+            );
+
+            strokeDelay += duration * 0.8;
+          });
+        }
+      }
+
+      /* --------------------------------------------------------
+         Lifecycle and accessibility
+      -------------------------------------------------------- */
+
+      function handleMotionPreference() {
+        reducedMotion = motionQuery.matches;
+
+        if (reducedMotion) {
+          momentum = 0;
+
+          if (raf) {
+            cancelAnimationFrame(raf);
+            raf = 0;
+          }
+
+          frame.getAnimations({ subtree: true })
+            .forEach(animation => animation.cancel());
+
+          pauseVideos(true);
+          drawCards();
+        } else {
+          startVideos();
+          startClockLoop();
+        }
+      }
+
+      motionQuery.addEventListener(
+        "change",
+        handleMotionPreference
+      );
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          pauseVideos();
+
+          if (raf) {
+            cancelAnimationFrame(raf);
+            raf = 0;
+          }
+
+          lastTime = null;
+        } else {
+          measure();
+
+          if (!reducedMotion) {
+            startVideos();
+            startClockLoop();
+          }
+        }
+      });
+
+      // Retry muted playback after a gesture if a browser prevented
+      // autoplay on initial load.
+      document.addEventListener(
+        "pointerdown",
+        () => {
+          if (!reducedMotion) startVideos();
+        },
+        { once: true, passive: true }
+      );
+
+      const resizeObserver = new ResizeObserver(() => {
+        measure();
+      });
+
+      resizeObserver.observe(carousel);
+
+      window.addEventListener("resize", measure, {
+        passive: true
+      });
+
+      /* --------------------------------------------------------
+         Initialize
+      -------------------------------------------------------- */
+
+      measure();
+
+      if (!reducedMotion) {
+        entrance();
+        startVideos();
+        startClockLoop();
+      }
+    })();
+  </script>
+</body>
+</html>
